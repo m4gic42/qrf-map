@@ -530,7 +530,7 @@ button:focus-visible,#reset:focus-visible{outline:2px solid var(--constraint);ou
 
     /* element (II): TPS, from tab:tps_choices */
     {id:'T_rprm', label:'Rel. pos.\nrel. mom.', kind:'tps', x:180, y:220,
-     note:'Positions relative to particle $k$, momenta relative to particle $j$. Local~Algebras~(TPS):\n$\\mathcal{A}_{\\mathrm{CM}} = \\langle \\hat{x}_{\\mathrm{CM}}, \\hat{P} \\rangle$, $\\mathcal{A}_{A|A} = \\langle \\hat{r}_{j|k}, \\hat{p}_{k|j} \\rangle$, $\\mathcal{A}_{i|A} = \\langle \\hat{r}_{i|k}, \\hat{p}_{i|j} \\rangle$, ${i\\neq k,j}$.',
+     note:'Positions relative to particle $k$, momenta relative to particle $j$. Local~Algebras~(TPS):\n$\\mathcal{A}_{\\mathrm{CM}} = \\langle \\hat{x}_{\\mathrm{CM}}, \\hat{P} \\rangle$, $\\mathcal{A}_{A|A} = \\langle \\hat{r}_{A|A}, \\hat{p}_{A|A} \\rangle$, $\\mathcal{A}_{i|A} = \\langle \\hat{r}_{i|k}, \\hat{p}_{i|j} \\rangle$, ${i\\neq k,j}$.',
      defs:['xcm','P','M','r','pj','rjk','pkj']},
     {id:'T_rpam', label:'Rel. pos.\nabs. mom.', kind:'tps', x:800, y:220,
      note:'Positions relative to particle $k$, absolute momenta. Local~Algebras~(TPS):\n$\\mathcal{A}_{k|A} = \\langle \\hat{x}_k, \\hat{P} \\rangle$, $\\mathcal{A}_{i|A} = \\langle \\hat{r}_{i|k}, \\hat{p}_i \\rangle$, ${i\\neq k}$.',
@@ -582,9 +582,9 @@ button:focus-visible,#reset:focus-visible{outline:2px solid var(--constraint);ou
     {id:'L_opg',   label:'OP for\nGalilei', kind:'outcome', x:0, y:680, card:340,
      note:'Operational (OP) approach for the Galilei group, introduced in this work, on the <b>Relative positions – relative momenta</b> TPS: the relativization map is applied to Galilei and only the relative observables are kept. Alice accesses $\\hat{r}_{i|k}, \\hat{p}_{i|j}$ for $i\\neq k,j$, i.e. $N-2$ particles. The transformation to Bob depends on the discarded "extra particle", so in general no unitary QRF transformation exists.'},
     {id:'L_epg',   label:'CMP for\nGalilei', kind:'outcome', x:180, y:680, card:380,
-     note:'Compositional (CMP) approach for Galilei, on the <b>Relative positions – relative momenta</b> TPS: besides the relative observables, the agent keeps the invariant d.o.f. of the reference frames, the "extra particle" (<a href="https://arxiv.org/abs/2110.13199" target="_blank">Castro-Ruiz and Oreshkov</a>). Alice accesses $\\hat{r}_{i|k}, \\hat{p}_{i|j}$ and the "extra particle" $\\hat{r}_{j|k}, \\hat{p}_{k|j}$, i.e. $N-1$ particles. The QRF transformation is unitary: the standard map on the relative positions of $i\\neq j,l$ and on the relative momenta of $i\\neq h,k$, nontrivial on the remaining four d.o.f. Indistinguishable from the gauge-based approach on the same TPS.'},
+     note:'Compositional (CMP) approach for Galilei, on the <b>Relative positions – relative momenta</b> TPS: besides the relative observables, the agent keeps the invariant d.o.f. of the reference frames, the "extra particle" (<a href="https://arxiv.org/abs/2110.13199" target="_blank">Castro-Ruiz and Oreshkov</a>). Alice accesses $\\hat{r}_{i|k}, \\hat{p}_{i|j}$ and the "extra particle" $\\hat{r}_{A|A}, \\hat{p}_{A|A}$, i.e. $N-1$ particles. The QRF transformation is unitary: the standard map on the relative positions of $i\\neq j,l$ and on the relative momenta of $i\\neq h,k$, nontrivial on the remaining four d.o.f. Indistinguishable from the gauge-based approach on the same TPS.'},
     {id:'L_pn2',   label:'Gauge-based\nfor rel. pos.\nrel. mom.', kind:'outcome', x:360, y:680, card:380,
-     note:'Gauge-based approach on the <b>Relative positions – relative momenta</b> TPS, introduced in this work. Either constraint, in any sector, $(\\hat{P}-P_0)\\vert\\psi\\rangle^{\\mathrm{phys}}=0$ or $(\\hat{x}_{\\mathrm{CM}}-X_0)\\vert\\psi\\rangle^{\\mathrm{phys}}=0$, makes only the c.o.m. gauge dependent. Alice accesses $\\hat{r}_{i|k}, \\hat{p}_{i|j}$ and $\\hat{r}_{j|k}, \\hat{p}_{k|j}$, i.e. $N-1$ particles, whatever the constraint. These are the algebras of the CMP for Galilei, so the QRF transformation is the same unitary: indistinguishable from the CMP for Galilei.'},
+     note:'Gauge-based approach on the <b>Relative positions – relative momenta</b> TPS, introduced in this work. Either constraint, in any sector, $(\\hat{P}-P_0)\\vert\\psi\\rangle^{\\mathrm{phys}}=0$ or $(\\hat{x}_{\\mathrm{CM}}-X_0)\\vert\\psi\\rangle^{\\mathrm{phys}}=0$, makes only the c.o.m. gauge dependent. Alice accesses $\\hat{r}_{i|k}, \\hat{p}_{i|j}$ and $\\hat{r}_{A|A}, \\hat{p}_{A|A}$, i.e. $N-1$ particles, whatever the constraint. These are the algebras of the CMP for Galilei, so the QRF transformation is the same unitary: indistinguishable from the CMP for Galilei.'},
     {id:'L_ept',   label:'CMP for\ntranslations', kind:'outcome', x:560, y:680, card:410,
      note:'Compositional (CMP) approach for pure translations, on the <b>Relative positions – absolute momenta</b> TPS: the agent keeps the relative observables and, as a classical label, the total momentum (<a href="https://arxiv.org/abs/2608.23698" target="_blank">Sahdo and Castro-Ruiz</a>). Alice accesses $\\hat{r}_{i|k}, \\hat{p}_i$, i.e. $N-1$ particles, plus the classical label $P$. Since $\\hat{P}$ is accessible, the QRF transformation is unitary for any state: $\\hat{S}^{P}_{A\\to B}=\\hat{\\mathcal{P}}_{AB}\\exp\\big[i\\hat{r}_{h|k}\\big(\\sum_{i\\neq k,h}\\hat{p}_i-\\hat{P}\\big)\\big]$. Only this approach and the CMP for boosts give Alice a classical label, which distinguishes them from all the others.'},
     {id:'L_opt',   label:'OP for\ntranslations', kind:'outcome', x:740, y:680, card:410,
@@ -619,8 +619,8 @@ button:focus-visible,#reset:focus-visible{outline:2px solid var(--constraint);ou
     pk:  '$\\hat{p}_{i|k}:=\\hat{p}_i-\\tfrac{m_i}{m_k}\\hat{p}_k$',
     chi: '$\\hat{\\chi}_{i|k}:=\\hat{x}_i-\\hat{x}_{\\mathrm{CM}}$',
     pj:  '$\\hat{p}_{i|j}:=\\hat{p}_i-\\tfrac{m_i}{m_j}\\hat{p}_j$',
-    rjk: '$\\hat{r}_{j|k}:=\\hat{x}_k-\\hat{x}_{\\mathrm{CM}}$',
-    pkj: '$\\hat{p}_{k|j}:=\\hat{P}-\\tfrac{M}{m_j}\\hat{p}_j$'
+    rjk: '$\\hat{r}_{A|A}:=\\hat{x}_k-\\hat{x}_{\\mathrm{CM}}$',
+    pkj: '$\\hat{p}_{A|A}:=\\hat{P}-\\tfrac{M}{m_j}\\hat{p}_j$'
   };
 
   /* E = the solid tree lines, drawn from parent to child: ['parentId','childId'].
