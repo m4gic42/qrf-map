@@ -642,12 +642,16 @@ button:focus-visible,#reset:focus-visible{outline:2px solid var(--constraint);ou
     ['C_n5','O_ab5'],['C_g5','O_g5'],['O_ab5','L_qitgr'],['O_g5','L_pnr']
   ];
 
-  /* X = links between endpoints: ['fromId','toId','label on the line','group'].
+  // note of the two links to the Relative positions – relative momenta TPS (5th entry in X)
+  var EPNOTE = function(sub){ return 'The accessible algebra is the same, everything commuting with $\\hat{x}_{\\mathrm{CM}}$ and $\\hat{P}$; only the ' + sub + ' subsystem is split differently, into relative variables $\\hat{r}_{i|k}, \\hat{p}_{i|j}$ and "extra particle" variables $\\hat{r}_{A|A}, \\hat{p}_{A|A}$.'; };
+
+  /* X = links between endpoints: ['fromId','toId','label on the line','group'(,'note')].
      group is one of
        eq    : indistinguishable at the relational level (same colour group of
                the summary table); thick dashed, green
        basis : the same approach written in a different basis; dark dotted
-     (colours in :root). Links arc below the endpoints row, wider ones deeper. */
+     (colours in :root). Links arc below the endpoints row, wider ones deeper.
+     The optional note is that link's own text, shown in the card after its group's note. */
   var X = [
     ['L_ogpn','L_qitg','≃','eq'],
     ['L_qitgr','L_pnr','≃','eq'],
@@ -655,7 +659,9 @@ button:focus-visible,#reset:focus-visible{outline:2px solid var(--constraint);ou
     ['L_opb','L_gb','≃ †','eq'],
     ['L_epg','L_pn2','≃','eq'],
     ['L_qitg','L_qitgr','in a different basis','basis'],
-    ['L_ogpn','L_pnr','in a different basis','basis']
+    ['L_ogpn','L_pnr','in a different basis','basis'],
+    ['L_qitg','L_epg','in a different basis','basis',EPNOTE('relational')],
+    ['L_ogpn','L_pn2','in a different basis','basis',EPNOTE('gauge-invariant')]
   ];
 
   /* LINKS = what the selection card says when a link of each group is clicked.
@@ -803,7 +809,7 @@ button:focus-visible,#reset:focus-visible{outline:2px solid var(--constraint);ou
           var span = Math.abs(nodeX(e[0]) - nodeX(e[1])) * SPREAD;
           var depth = e[3] === 'basis' ? 110 + 0.1*span : 60 + 0.18*span;
           return {data:{id:e[0]+'~'+e[1],source:e[0],target:e[1],label:e[2],eq:e[3],
-                        depth:depth},classes:'link'};
+                        depth:depth,note:e[4]},classes:'link'};
         }))
     },
     layout:{name:'preset',fit:true,padding:44},   // refitted below the band by fitInto / settle
@@ -1404,7 +1410,8 @@ button:focus-visible,#reset:focus-visible{outline:2px solid var(--constraint);ou
     if(bandOpen()) autoHidden = true;
     setBand(false);
     var dagger = info.dagger && edge.data('label').indexOf('†') >= 0 ? ' ' + info.dagger : '';
-    fillCard(texLabel(a.data('label')) + info.join + texLabel(b.data('label')), info.note + dagger);
+    fillCard(texLabel(a.data('label')) + info.join + texLabel(b.data('label')),
+             info.note + dagger + (edge.data('note') ? ' ' + edge.data('note') : ''));
     // the title (both approach names) stays on one line and sets the card's least width, at least
     // 24em (300px at the smallest font; the card's side padding and borders = 2.56em + 4px); from
     // there, up to 9.6em wider, the width with the fewest note lines and the fullest last line is kept
